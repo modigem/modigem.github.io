@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modigem</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f0f0;
+    --card: #ffffff;
+    --border: #e0e0e0;
+    --text: #111111;
+    --subtext: #555;
+    --accent: #1a1a2e;
+    --radius: 18px;
+    --mod-green: #22c55e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    max-width: 420px;
+    margin: 0 auto;
+    overflow-x: hidden;
+  }
+
+  /* ===== PAGES ===== */
+  .page { display: none; animation: fadeIn 0.25s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== NAV ===== */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 16px 12px;
+    background: rgba(240,240,240,1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: background 0.3s ease;
+  }
+
+  .topbar.scrolled {
+    background: rgba(240,240,240,0.15);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .topbar-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-topbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn-topbar:active { transform: scale(0.95); }
+
+  .btn-email {
+    background: #f3f3f3;
+    color: #111;
+    border: 1.5px solid #ddd;
+  }
+
+  .btn-feedback {
+    background: #1a1a2e;
+    color: #fff;
+  }
+
+  /* ===== HOME PAGE ===== */
+  .home-content { padding: 0 16px 32px; }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #0d0d0d 100%);
+    border-radius: var(--radius);
+    height: 160px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-banner::before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(99,102,241,0.3) 0%, transparent 70%);
+    top: -50px;
+    right: -30px;
+  }
+
+  .hero-text {
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    text-align: center;
+    z-index: 1;
+  }
+
+  .hero-sub {
+    color: rgba(255,255,255,0.5);
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  .category-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .cat-card:active { transform: scale(0.97); }
+  .cat-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.12); transform: translateY(-2px); }
+
+  .cat-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: var(--text);
+    text-transform: uppercase;
+  }
+  
+  .cat-card {
+    background: #ffffff;
+    border-radius: var(--radius);
+    padding: 28px 16px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1.5px solid var(--border);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Popular Section */
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .popular-section {
+    background: #ffffff;
+    border-radius: var(--radius);
+    padding: 16px;
+    border: 1.5px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .popular-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-bottom: 6px;
+  }
+
+  .popular-item:last-child { margin-bottom: 0; }
+  .popular-item:hover { background: #f5f5f5; }
+  .popular-item:active { background: #eeeeee; }
+
+  .popular-img {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: #e0e0e0;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+
+  .popular-info { flex: 1; }
+  .popular-name { font-weight: 700; font-size: 14px; }
+  .popular-type { font-size: 11px; color: var(--subtext); margin-top: 2px; }
+
+  .mod-badge {
+    background: var(--mod-green);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== APPS PAGE ===== */
+  .page-header {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 16px 16px 12px;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 100;
+  }
+
+  .back-btn {
+    width: 46px;
+    height: 46px;
+    background: #e0e0e0;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+    transition: transform 0.15s;
+    margin-right: 12px;
+  }
+
+  .back-btn:active { transform: scale(0.92); }
+
+  .page-title-bar {
+    background: #d4d4d4;
+    border-radius: 12px;
+    flex: 1;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .page-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+  }
+
+  .apps-grid-wrap { padding: 8px 16px 32px; }
+
+  .apps-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .app-card {
+    background: white;
+    border-radius: 14px;
+    border: 1.5px solid #6366f1;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .app-card:active { transform: scale(0.98); }
+  .app-card:hover { box-shadow: 0 4px 16px rgba(99,102,241,0.18); }
+
+  .app-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    background: #f0f0f0;
+    flex-shrink: 0;
+  }
+
+  .app-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .app-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .app-version {
+    font-size: 11px;
+    color: var(--subtext);
+  }
+
+  .app-mod-badge {
+    background: var(--mod-green);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    align-self: center;
+    flex-shrink: 0;
+  }
+
+  /* ===== DETAIL PAGE ===== */
+  .detail-header-bar {
+    background: linear-gradient(135deg, #22c55e, #3b82f6, #8b5cf6, #ef4444);
+    border-radius: 14px;
+    flex: 1;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .detail-header-text {
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+    text-align: center;
+  }
+
+  .detail-content { padding: 16px 16px 32px; }
+
+  .detail-icon-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .detail-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #e8e8e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  .detail-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .mod-info-card {
+    background: #d8d8d8;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 24px;
+  }
+
+  .mod-info-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .mod-info-item {
+    font-size: 13px;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  .mod-info-item::before { content: '✦ '; color: var(--mod-green); }
+
+  .screenshots-wrap {
+    margin-bottom: 20px;
+  }
+
+  .screenshots-scroll {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+
+  .screenshots-scroll::-webkit-scrollbar { display: none; }
+
+  .screenshot-ph {
+    width: 120px;
+    height: 200px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #e0e0e0, #c8c8c8);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #999;
+  }
+
+  .download-btn {
+    width: 100%;
+    padding: 18px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, #1a1a2e 0%, #6366f1 100%);
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(99,102,241,0.4);
+  }
+
+  .download-btn:active { transform: scale(0.97); }
+  .download-btn:hover { box-shadow: 0 6px 24px rgba(99,102,241,0.5); }
+
+  /* ===== BOTTOM NAV ===== */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 0 10px;
+    z-index: 200;
+  }
+
+  .nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 4px 20px;
+    border-radius: 10px;
+    transition: background 0.15s;
+  }
+
+  .nav-btn:active { background: #f0f0f0; }
+  .nav-btn .nav-icon { font-size: 18px; }
+  .nav-btn .nav-label { font-size: 9px; font-weight: 600; color: var(--subtext); }
+  .nav-btn { color: var(--subtext); }
+  .nav-btn.active { color: #6366f1; }
+  .nav-btn.active .nav-label { color: #6366f1; }
+
+  /* Page padding for bottom nav */
+  #home, #apps-page, #games-page, #detail-page {
+    padding-bottom: 72px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="home">
+  <div class="topbar">
+    <div class="logo" onclick="goHome()">
+      <svg class="logo-icon" viewBox="0 0 44 44" fill="none">
+        <polygon points="22,2 40,12 40,32 22,42 4,32 4,12" fill="#111" stroke="#111" stroke-width="1"/>
+        <polygon points="22,6 37,14.5 37,31.5 22,40 7,31.5 7,14.5" fill="#fff"/>
+        <text x="22" y="27" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="13" fill="#111" letter-spacing="0.5">MOD</text>
+        <rect x="16" y="32" width="12" height="3" rx="1.5" fill="#22c55e"/>
+      </svg>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-topbar btn-email" onclick="alert('Email: contact@modigem.com')">✉️ Email</button>
+      <button class="btn-topbar btn-feedback" onclick="openSearch()">🔍 Search</button>
+    </div>
+  </div>
+
+  <div class="home-content">
+    <div class="hero-banner">
+      <div>
+        <div class="hero-text">MODIGEM</div>
+        <div class="hero-sub">Download APK Mod Terpercaya</div>
+      </div>
+    </div>
+
+    <div class="category-row">
+      <div class="cat-card" onclick="showApps()">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:10px"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="18" r="1" fill="#111" stroke="none"/></svg>
+        <div class="cat-label">APPS</div>
+      </div>
+      <div class="cat-card" onclick="showGames()">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:10px"><rect x="2" y="7" width="20" height="13" rx="4"/><path d="M8 11v4M6 13h4"/><circle cx="15" cy="12" r="1" fill="#111" stroke="none"/><circle cx="17" cy="14" r="1" fill="#111" stroke="none"/></svg>
+        <div class="cat-label">GAMES</div>
+      </div>
+    </div>
+
+    <div class="section-title" style="text-align:center; font-size:28px; font-weight:900; letter-spacing:4px;">POPULAR</div>
+    <div class="popular-section">
+      <div class="popular-item" onclick="showDetail(popularApps[0])">
+        <div class="popular-img">🚌</div>
+        <div class="popular-info">
+          <div class="popular-name">Bus Simulator: ULTIMATE</div>
+          <div class="popular-type">Game</div>
+        </div>
+        <div class="mod-badge">MOD</div>
+      </div>
+      <div class="popular-item" onclick="showDetail(popularApps[1])">
+        <div class="popular-img">🛠️</div>
+        <div class="popular-info">
+          <div class="popular-name">MT Manager Clone</div>
+          <div class="popular-type">App</div>
+        </div>
+        <div class="mod-badge">MOD</div>
+      </div>
+      <div class="popular-item" onclick="showDetail(popularApps[2])">
+        <div class="popular-img">⚽</div>
+        <div class="popular-info">
+          <div class="popular-name">eFootball 2025</div>
+          <div class="popular-type">Game</div>
+        </div>
+        <div class="mod-badge">MOD</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APPS PAGE ===== -->
+<div class="page" id="apps-page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goHome()">◀</button>
+    <div class="page-title-bar">
+      <span class="page-title">APPS</span>
+      <svg width="32" height="32" viewBox="0 0 44 44" fill="none">
+        <polygon points="22,2 40,12 40,32 22,42 4,32 4,12" fill="#111"/>
+        <polygon points="22,6 37,14.5 37,31.5 22,40 7,31.5 7,14.5" fill="#fff"/>
+        <text x="22" y="27" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="13" fill="#111">MOD</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="apps-grid-wrap">
+    <div class="apps-grid" id="apps-grid-container"></div>
+  </div>
+</div>
+
+<!-- ===== GAMES PAGE ===== -->
+<div class="page" id="games-page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goHome()">◀</button>
+    <div class="page-title-bar">
+      <span class="page-title">GAMES</span>
+      <svg width="32" height="32" viewBox="0 0 44 44" fill="none">
+        <polygon points="22,2 40,12 40,32 22,42 4,32 4,12" fill="#111"/>
+        <polygon points="22,6 37,14.5 37,31.5 22,40 7,31.5 7,14.5" fill="#fff"/>
+        <text x="22" y="27" text-anchor="middle" font-family="Bebas Neue,sans-serif" font-size="13" fill="#111">MOD</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="apps-grid-wrap">
+    <div class="apps-grid" id="games-grid-container"></div>
+  </div>
+</div>
+
+<!-- ===== DETAIL PAGE ===== -->
+<div class="page" id="detail-page">
+  <div class="page-header">
+    <button class="back-btn" id="detail-back-btn" onclick="goBack()">◀</button>
+    <div class="detail-header-bar">
+      <span class="detail-header-text">DOWNLOAD MENU</span>
+    </div>
+  </div>
+
+  <div class="detail-content">
+    <div class="detail-icon-wrap">
+      <div class="detail-icon" id="detail-icon">🛠️</div>
+    </div>
+    <div class="detail-name" id="detail-name">MT MANAGER CLONE 2.14.5</div>
+
+    <div class="mod-info-card">
+      <div class="mod-info-title">Mod Info:</div>
+      <div id="detail-mod-info">
+        <div class="mod-info-item">Unlock VVIP lifetime</div>
+      </div>
+    </div>
+
+    <div class="screenshots-wrap">
+      <div class="section-title" style="margin-bottom:10px;">Screenshots</div>
+      <div class="screenshots-scroll">
+        <div class="screenshot-ph">📸</div>
+        <div class="screenshot-ph">📸</div>
+        <div class="screenshot-ph">📸</div>
+      </div>
+    </div>
+
+    <button class="download-btn" id="detail-download-btn" onclick="doDownload()">
+      ⬇ DOWNLOAD
+    </button>
+  </div>
+</div>
+
+<!-- Search Modal -->
+<div id="search-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); backdrop-filter:blur(6px); z-index:999; padding:20px 16px; animation:fadeIn 0.2s ease;">
+  <div style="background:#fff; border-radius:20px; padding:20px; max-width:420px; margin:0 auto; margin-top:40px;">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+      <div style="flex:1; display:flex; align-items:center; background:#f0f0f0; border-radius:12px; padding:10px 14px; gap:8px;">
+        <span style="font-size:16px;">🔍</span>
+        <input id="search-input" type="text" placeholder="Cari app atau game..." 
+          style="border:none; background:none; outline:none; font-family:Outfit,sans-serif; font-size:14px; width:100%;"
+          oninput="doSearch(this.value)">
+      </div>
+      <button onclick="closeSearch()" style="border:none; background:#f0f0f0; border-radius:10px; padding:10px 14px; font-size:14px; font-weight:700; cursor:pointer;">✕</button>
+    </div>
+    <div id="search-results" style="display:flex; flex-direction:column; gap:8px; max-height:60vh; overflow-y:auto;"></div>
+    <div id="search-empty" style="text-align:center; color:#999; padding:24px 0; font-size:13px; display:none;">Tidak ada hasil untuk kata kunci ini 😕</div>
+  </div>
+</div>
+
+<!-- Bottom Nav -->
+<div class="bottom-nav">
+  <button class="nav-btn active" onclick="goHome()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span class="nav-label">Home</span>
+  </button>
+  <button class="nav-btn" onclick="showApps()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+    <span class="nav-label">Apps</span>
+  </button>
+  <button class="nav-btn" onclick="showGames()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="17" cy="13" r="1" fill="currentColor"/><path d="M3 8h18l-2 9H5L3 8z"/></svg>
+    <span class="nav-label">Games</span>
+  </button>
+</div>
+
+<script>
+const appsData = [
+  { name: "MT Manager Clone", version: "2.14.5", icon: "🛠️", type: "app", mods: ["Unlock VVIP lifetime"], downloadUrl: "https://github.com/modigem/releases" },
+  { name: "Alight Motion", version: "5.0.1", icon: "🎬", type: "app", mods: ["Premium Unlocked", "No Watermark"], downloadUrl: "#" },
+  { name: "CapCut Pro", version: "11.2.0", icon: "✂️", type: "app", mods: ["All Effects Unlocked", "No Watermark"], downloadUrl: "#" },
+  { name: "Spotify", version: "8.9.22", icon: "🎵", type: "app", mods: ["Premium Unlocked", "Offline Mode"], downloadUrl: "#" },
+  { name: "YouTube Vanced", version: "18.4", icon: "▶️", type: "app", mods: ["No Ads", "Background Play"], downloadUrl: "#" },
+  { name: "Nova Launcher", version: "7.0.62", icon: "🚀", type: "app", mods: ["Prime Unlocked"], downloadUrl: "#" },
+  { name: "1.1.1.1 Warp+", version: "6.32", icon: "🔒", type: "app", mods: ["Unlimited Data Unlocked"], downloadUrl: "#" },
+  { name: "PhotoRoom", version: "4.12", icon: "🖼️", type: "app", mods: ["Pro Unlocked", "No Watermark"], downloadUrl: "#" },
+  { name: "PicsArt Pro", version: "24.1", icon: "🎨", type: "app", mods: ["Gold Unlocked"], downloadUrl: "#" },
+];
+
+const gamesData = [
+  { name: "Bus Simulator: ULTIMATE", version: "2.1.7", icon: "🚌", type: "game", mods: ["Unlimited Money", "All Buses Unlocked"], downloadUrl: "#" },
+  { name: "eFootball 2025", version: "8.4.0", icon: "⚽", type: "game", mods: ["Unlimited GP", "All Players Unlocked"], downloadUrl: "#" },
+  { name: "PUBG Mobile", version: "3.5.0", icon: "🎯", type: "game", mods: ["UC Hack", "Aimbot"], downloadUrl: "#" },
+  { name: "COD Mobile", version: "1.0.40", icon: "🔫", type: "game", mods: ["Unlimited CP", "All Skins"], downloadUrl: "#" },
+  { name: "Free Fire MAX", version: "2.104.1", icon: "🔥", type: "game", mods: ["Diamond Hack", "ESP"], downloadUrl: "#" },
+  { name: "Arena Breakout", version: "1.14", icon: "💣", type: "game", mods: ["Aimbot", "ESP Wall"], downloadUrl: "#" },
+  { name: "Delta Force", version: "1.6.0", icon: "🪖", type: "game", mods: ["Unlimited Ammo"], downloadUrl: "#" },
+  { name: "EA FC Mobile", version: "23.1", icon: "🏟️", type: "game", mods: ["Unlimited Coins"], downloadUrl: "#" },
+  { name: "PUBG: New State", version: "0.9.51", icon: "🌆", type: "game", mods: ["God Mode", "Anti-Ban"], downloadUrl: "#" },
+];
+
+const popularApps = [gamesData[0], appsData[0], gamesData[1]];
+
+let currentSection = 'home';
+
+function renderGrid(containerId, data) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = data.map((app) => `
+    <div class="app-card" onclick='showDetail(${JSON.stringify(app).replace(/'/g, "&#39;")})'>
+      <div class="app-icon">${app.icon}</div>
+      <div class="app-info">
+        <div class="app-name">${app.name}</div>
+        <div class="app-version">v${app.version}</div>
+      </div>
+      <div class="app-mod-badge">MOD</div>
+    </div>
+  `).join('');
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  currentSection = 'home';
+  showPage('home');
+}
+
+function showApps() {
+  currentSection = 'apps';
+  renderGrid('apps-grid-container', appsData);
+  showPage('apps-page');
+}
+
+function showGames() {
+  currentSection = 'games';
+  renderGrid('games-grid-container', gamesData);
+  showPage('games-page');
+}
+
+function showDetail(app) {
+  if (typeof app === 'string') app = JSON.parse(app);
+  document.getElementById('detail-icon').textContent = app.icon;
+  document.getElementById('detail-name').textContent = `${app.name.toUpperCase()} ${app.version}`;
+  document.getElementById('detail-mod-info').innerHTML = app.mods.map(m =>
+    `<div class="mod-info-item">${m}</div>`
+  ).join('');
+  document.getElementById('detail-download-btn').setAttribute('data-url', app.downloadUrl);
+  showPage('detail-page');
+}
+
+function goBack() {
+  if (currentSection === 'games') showGames();
+  else showApps();
+}
+
+function doDownload() {
+  const url = document.getElementById('detail-download-btn').getAttribute('data-url');
+  if (url && url !== '#') {
+    window.open(url, '_blank');
+  } else {
+    alert('File download akan segera tersedia! Stay tuned 🔥');
+  }
+}
+
+function openSearch() {
+  document.getElementById('search-modal').style.display = 'block';
+  setTimeout(() => document.getElementById('search-input').focus(), 100);
+  doSearch('');
+}
+
+function closeSearch() {
+  document.getElementById('search-modal').style.display = 'none';
+  document.getElementById('search-input').value = '';
+}
+
+function doSearch(q) {
+  const all = [...appsData, ...gamesData];
+  const filtered = q.trim() === '' ? all : all.filter(a => a.name.toLowerCase().includes(q.toLowerCase()));
+  const resultsEl = document.getElementById('search-results');
+  const emptyEl = document.getElementById('search-empty');
+
+  if (filtered.length === 0) {
+    resultsEl.innerHTML = '';
+    emptyEl.style.display = 'block';
+    return;
+  }
+
+  emptyEl.style.display = 'none';
+  resultsEl.innerHTML = filtered.map(app => `
+    <div onclick='closeSearch(); showDetail(${JSON.stringify(app).replace(/'/g,"&#39;")})' 
+      style="display:flex; align-items:center; gap:12px; padding:10px 12px; background:#f8f8f8; border-radius:12px; cursor:pointer; border:1.5px solid #e0e0e0;">
+      <div style="width:48px; height:48px; background:#f0f0f0; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0;">${app.icon}</div>
+      <div style="flex:1;">
+        <div style="font-weight:700; font-size:13px;">${app.name}</div>
+        <div style="font-size:11px; color:#888; text-transform:capitalize;">${app.type} • v${app.version}</div>
+      </div>
+      <div style="background:#22c55e; color:white; font-size:10px; font-weight:700; padding:3px 10px; border-radius:6px;">MOD</div>
+    </div>
+  `).join('');
+}
+
+// Init
+renderGrid('apps-grid-container', appsData);
+renderGrid('games-grid-container', gamesData);
+
+// Topbar scroll transparency
+window.addEventListener('scroll', () => {
+  const topbar = document.querySelector('.topbar');
+  if (window.scrollY > 10) {
+    topbar.classList.add('scrolled');
+  } else {
+    topbar.classList.remove('scrolled');
+  }
+});
+</script>
+</body>
+</html>
